@@ -2,8 +2,16 @@ from rest_framework import serializers
 from vehicle.models import Car, Moto, Mileage
 
 
+class MileageSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Mileage
+        fields = "__all__"
+
+
 class CarSerializer(serializers.ModelSerializer):
     last_mileage = serializers.IntegerField(source="mileage_set.all.first.mileage", allow_null=True)
+    mileage = MileageSerializer(source="mileage_set", many=True)
 
     class Meta:
         model = Car
@@ -23,8 +31,9 @@ class MotoSerializer(serializers.ModelSerializer):
         return 0
 
 
-class MileageSerializer(serializers.ModelSerializer):
+class MotoMileageSerializer(serializers.ModelSerializer):
+    moto = MotoSerializer()
 
     class Meta:
         model = Mileage
-        fields = "__all__"
+        fields = ["mileage", "year", "moto"]
