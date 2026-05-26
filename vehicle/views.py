@@ -1,4 +1,6 @@
 from rest_framework import viewsets, generics
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import OrderingFilter
 from vehicle.serializers import (CarSerializer, MotoSerializer, MileageSerializer, MotoMileageSerializer,
                                  MotoCreateSerializer)
 from vehicle.models import Car, Moto, Mileage
@@ -40,3 +42,11 @@ class MileageCreateAPIView(generics.CreateAPIView):
 class MotoMileageListAPIView(generics.ListAPIView):
     serializer_class = MotoMileageSerializer
     queryset = Mileage.objects.filter(moto__isnull=False)
+
+
+class MileageListAPIView(generics.ListAPIView):
+    serializer_class = MileageSerializer
+    queryset = Mileage.objects.all()
+    filter_backends = [DjangoFilterBackend, OrderingFilter]
+    filterset_fields = ["car", "moto"]
+    ordering_fields = ["year",]
