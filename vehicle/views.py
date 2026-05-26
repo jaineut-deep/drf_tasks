@@ -1,6 +1,5 @@
-from django.shortcuts import render
 from rest_framework import viewsets, generics
-from vehicle.serializers import CarSerializer, MotoSerializer
+from vehicle.serializers import CarSerializer, MotoSerializer, MileageSerializer
 from vehicle.models import Car, Moto
 
 
@@ -31,3 +30,7 @@ class MotoUpdateAPIView(generics.UpdateAPIView):
 
 class MotoDestroyAPIView(generics.DestroyAPIView):
     queryset = Moto.objects.all()
+
+
+class MileageCreateAPIView(generics.CreateAPIView):
+    serializer_class = MileageSerializer
