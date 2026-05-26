@@ -23,3 +23,19 @@ class Moto(models.Model):
     class Meta:
         verbose_name = "мотоцикл"
         verbose_name_plural = "мотоциклы"
+
+
+class Mileage(models.Model):
+    car = models.ForeignKey(to=Car, on_delete=models.CASCADE, null=True, blank=True)
+    moto = models.ForeignKey(to=Moto, on_delete=models.CASCADE, null=True, blank=True)
+
+    mileage = models.PositiveIntegerField(verbose_name="Пробег")
+    year = models.PositiveSmallIntegerField(verbose_name="Год_регистрации")
+
+    def __str__(self):
+        return f"{self.moto if self.moto else self.car} - {self.year}"
+
+    class Meta:
+        verbose_name = "пробег"
+        verbose_name_plural = "пробег"
+        ordering = ["-year"]
