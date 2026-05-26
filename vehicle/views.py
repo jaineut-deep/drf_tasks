@@ -1,5 +1,6 @@
 from rest_framework import viewsets, generics
-from vehicle.serializers import CarSerializer, MotoSerializer, MileageSerializer, MotoMileageSerializer
+from vehicle.serializers import (CarSerializer, MotoSerializer, MileageSerializer, MotoMileageSerializer,
+                                 MotoCreateSerializer)
 from vehicle.models import Car, Moto, Mileage
 
 
@@ -10,7 +11,7 @@ class CarViewSet(viewsets.ModelViewSet):
 
 
 class MotoCreateAPIView(generics.CreateAPIView):
-    serializer_class = MotoSerializer
+    serializer_class = MotoCreateSerializer
 
 
 class MotoListAPIView(generics.ListAPIView):
