@@ -1,6 +1,6 @@
 from rest_framework import viewsets, generics
-from vehicle.serializers import CarSerializer, MotoSerializer, MileageSerializer
-from vehicle.models import Car, Moto
+from vehicle.serializers import CarSerializer, MotoSerializer, MileageSerializer, MotoMileageSerializer
+from vehicle.models import Car, Moto, Mileage
 
 
 # Create your views here.
@@ -34,3 +34,8 @@ class MotoDestroyAPIView(generics.DestroyAPIView):
 
 class MileageCreateAPIView(generics.CreateAPIView):
     serializer_class = MileageSerializer
+
+
+class MotoMileageListAPIView(generics.ListAPIView):
+    serializer_class = MotoMileageSerializer
+    queryset = Mileage.objects.filter(moto__isnull=False)
