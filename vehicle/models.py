@@ -26,8 +26,8 @@ class Moto(models.Model):
 
 
 class Mileage(models.Model):
-    car = models.ForeignKey(to=Car, on_delete=models.CASCADE, null=True, blank=True)
-    moto = models.ForeignKey(to=Moto, on_delete=models.CASCADE, null=True, blank=True)
+    car = models.ForeignKey(to=Car, on_delete=models.CASCADE, null=True, blank=True, related_name="mileages")
+    moto = models.ForeignKey(to=Moto, on_delete=models.CASCADE, null=True, blank=True, related_name="mileages")
 
     mileage = models.PositiveIntegerField(verbose_name="Пробег")
     year = models.PositiveSmallIntegerField(verbose_name="Год_регистрации")
