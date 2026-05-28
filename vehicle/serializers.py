@@ -10,8 +10,8 @@ class MileageSerializer(serializers.ModelSerializer):
 
 
 class CarSerializer(serializers.ModelSerializer):
-    last_mileage = serializers.IntegerField(source="mileage_set.all.first.mileage", allow_null=True)
-    mileage = MileageSerializer(many=True)
+    last_mileage = serializers.IntegerField(source="mileages.all.first.mileage", allow_null=True)
+    mileages = MileageSerializer(many=True)
 
     class Meta:
         model = Car
