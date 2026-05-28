@@ -1,15 +1,16 @@
 from rest_framework import viewsets, generics
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import OrderingFilter
+from rest_framework.permissions import IsAuthenticated
 from vehicle.serializers import (CarSerializer, MotoSerializer, MileageSerializer, MotoMileageSerializer,
                                  MotoCreateSerializer)
 from vehicle.models import Car, Moto, Mileage
 
 
-# Create your views here.
 class CarViewSet(viewsets.ModelViewSet):
     serializer_class = CarSerializer
     queryset = Car.objects.all()
+    permission_classes = [IsAuthenticated]
 
 
 class MotoCreateAPIView(generics.CreateAPIView):
