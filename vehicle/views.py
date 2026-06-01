@@ -2,6 +2,7 @@ from rest_framework import viewsets, generics
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import OrderingFilter
 from rest_framework.permissions import IsAuthenticated
+from vehicle.paginators import VehiclePaginator
 from vehicle.serializers import (CarSerializer, MotoSerializer, MileageSerializer, MotoMileageSerializer,
                                  MotoCreateSerializer)
 from vehicle.models import Car, Moto, Mileage
@@ -27,6 +28,7 @@ class MotoCreateAPIView(generics.CreateAPIView):
 class MotoListAPIView(generics.ListAPIView):
     serializer_class = MotoSerializer
     queryset = Moto.objects.all()
+    pagination_class = VehiclePaginator
 
 
 class MotoRetrieveAPIView(generics.RetrieveAPIView):
