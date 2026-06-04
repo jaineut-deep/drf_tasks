@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from vehicle.models import Car, Moto, Mileage
+from vehicle.validators import TitleValidator
 
 
 class MileageSerializer(serializers.ModelSerializer):
@@ -10,8 +11,8 @@ class MileageSerializer(serializers.ModelSerializer):
 
 
 class CarSerializer(serializers.ModelSerializer):
-    last_mileage = serializers.IntegerField(source="mileages.all.first.mileage", allow_null=True)
-    mileages = MileageSerializer(many=True)
+    last_mileage = serializers.IntegerField(source="mileages.all.first.mileage", allow_null=True, read_only=True)
+    mileages = MileageSerializer(many=True, read_only=True)
 
     class Meta:
         model = Car
@@ -45,6 +46,10 @@ class MotoCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Moto
         fields = "__all__"
+        validators = [
+            TitleValidator(field="title"),
+            serializers.UniqueTogetherValidator(fields=["title", "description"], queryset=Moto.objects.all())
+        ]
 
     def create(self, validated_data):
         mileages = validated_data.pop("mileages")
